@@ -40,11 +40,25 @@ function renderPracticeObjectives(level) {
   if (mission) mission.append(objectives);
 }
 
+function setPracticeResultsExpanded(expanded) {
+  const content = document.getElementById('practice-run-content');
+  const toggle = document.getElementById('practice-results-toggle');
+  if (!content || !toggle) return;
+  content.hidden = !expanded;
+  document.getElementById('practice-results').classList.toggle('is-collapsed', !expanded);
+  toggle.setAttribute('aria-expanded', String(expanded));
+  toggle.textContent = expanded ? 'พับผลการจำลอง' : 'แสดงผลการจำลอง';
+}
+function togglePracticeResults() {
+  const content = document.getElementById('practice-run-content');
+  if (content) setPracticeResultsExpanded(content.hidden);
+}
 function renderPracticeResults(run) {
   const content = document.getElementById('practice-run-content');
   if (!content) return;
   if (!run) {
     content.innerHTML = `<div class="practice-run-empty">${uiIcon('play',24)}<div><b>พร้อมลอง Workflow ของคุณหรือยัง?</b><p>ต่อบล็อกและตั้งค่าให้ครบ แล้วกด “จำลองการทำงาน”<br>ผลลัพธ์จริงจะแสดงที่นี่ โดยยังไม่ส่งข้อมูลออกไปภายนอก</p></div><button class="lab-button" onclick="openRunModal()">เริ่มจำลอง</button></div>`;
+    setPracticeResultsExpanded(false);
     return;
   }
   const warnings = run.warnings || [];
@@ -52,6 +66,7 @@ function renderPracticeResults(run) {
     ${warnings.map(w=>`<p class="practice-warning">${uiIcon('triangle-alert')} ${escapeHtml(w)}</p>`).join('')}
     <ol class="practice-run-steps">${run.steps.map(s=>`<li><span>${uiIcon(s.warnings.length?'triangle-alert':'success')}</span><details><summary>${s.order}. ${escapeHtml(s.title)}</summary><div data-preserve-emoji>${escapeHtml(s.output)}<br><b>ตัวแปรที่ส่งต่อ</b><pre>${escapeHtml(JSON.stringify(s.produced,null,2))}</pre></div></details></li>`).join('')}</ol>
     ${run.messages.map(m=>`<div class="practice-output"><b>ข้อความแจ้งเตือนจำลอง</b><p data-preserve-emoji>${escapeHtml(m.text)}</p></div>`).join('')}`;
+  setPracticeResultsExpanded(true);
 }
 window.addEventListener('DOMContentLoaded', () => {
   const workspace = document.getElementById('view-workspace');
@@ -73,7 +88,7 @@ window.addEventListener('DOMContentLoaded', () => {
   results.id = 'practice-results';
   results.className = 'practice-only practice-results';
   results.setAttribute('aria-label','ผลการจำลองการทำงาน');
-  results.innerHTML = '<h2>ผลการจำลองการทำงาน</h2><div id="practice-run-content" aria-live="polite"></div>';
+  results.innerHTML = '<div class="practice-results-heading"><h2>ผลการจำลองการทำงาน</h2><button id="practice-results-toggle" class="practice-results-toggle" aria-controls="practice-run-content" aria-expanded="false" onclick="togglePracticeResults()">แสดงผลการจำลอง</button></div><div id="practice-run-content" aria-live="polite" hidden></div>';
   center.append(results);
   const inspector = document.getElementById('block-popover');
   const mentor = document.createElement('div');

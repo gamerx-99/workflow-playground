@@ -30,6 +30,9 @@ test('home artwork, all 16 characters and roadmap remain usable', async ({page},
   else await page.locator('#nav-tab-roadmap').click();
   await expect(page.locator('#view-roadmap')).toBeVisible();
   await expect(page.locator('#view-roadmap .ui-icon').first()).toBeVisible();
+  await expect(page.locator('#view-roadmap article').first()).toHaveCSS('background-color','rgba(255, 255, 255, 0.96)');
+  await expect(page.locator('#view-roadmap aside')).toHaveCSS('background-color','rgba(255, 255, 255, 0.96)');
+  await expect(page.locator('#view-roadmap article button[title^="เปิดด่าน:"]').first()).toHaveCSS('color','rgb(0, 0, 0)');
   await page.screenshot({path:testInfo.outputPath('roadmap.png'),fullPage:true});
 });
 
@@ -38,6 +41,12 @@ test('practice handles real editing, failed checks, solution simulation and stal
   const mobile=testInfo.project.name==='mobile';
   await practice(page,mobile);
   await expect(page.locator('#practice-run-content')).toContainText('พร้อมลอง Workflow');
+  await expect(page.locator('#practice-run-content')).toBeHidden();
+  expect((await page.locator('#practice-results').boundingBox()).height).toBeLessThan(60);
+  await page.getByRole('button',{name:'แสดงผลการจำลอง',exact:true}).click();
+  await expect(page.locator('#practice-run-content')).toBeVisible();
+  await page.getByRole('button',{name:'พับผลการจำลอง',exact:true}).click();
+  await expect(page.locator('#practice-run-content')).toBeHidden();
   if(!mobile) {
     await page.getByRole('button',{name:/เปิดดูขั้นที่ 2/}).click();
     await expect(page.locator('#practice-objectives')).toContainText('Spreadsheet');
@@ -58,6 +67,13 @@ test('practice handles real editing, failed checks, solution simulation and stal
   await expect(page.locator('#practice-run-content')).toContainText('3 ขั้นตอน');
   await expect(page.locator('#practice-run-content')).toContainText('ข้อความแจ้งเตือนจำลอง');
   await page.locator('#run-modal').getByRole('button',{name:'ปิดผลจำลอง'}).click();
+  await expect(page.locator('#practice-run-content')).toBeVisible();
+  const expandedCanvasHeight=await page.locator('#workspace-viewport').evaluate(el=>el.clientHeight);
+  await page.getByRole('button',{name:'พับผลการจำลอง',exact:true}).click();
+  await expect(page.locator('#practice-run-content')).toBeHidden();
+  expect(await page.locator('#workspace-viewport').evaluate(el=>el.clientHeight)).toBeGreaterThan(expandedCanvasHeight);
+  await page.getByRole('button',{name:'แสดงผลการจำลอง',exact:true}).click();
+  await expect(page.locator('#practice-run-content')).toContainText('3 ขั้นตอน');
   await page.getByRole('button',{name:'ส่งตรวจด่านนี้',exact:true}).click();
   await expect(page.locator('#level-check-header')).toContainText('ผ่านการประเมินแล้ว');
   await page.locator('#level-check-modal').getByRole('button',{name:'ปิดผลตรวจ'}).click();
@@ -69,5 +85,6 @@ test('practice handles real editing, failed checks, solution simulation and stal
   await page.locator('#palette-container').getByRole('button').first().click();
   await expect(page.locator('.workflow-node')).toHaveCount(4);
   await expect(page.locator('#practice-run-content')).toContainText('พร้อมลอง Workflow');
+  await expect(page.locator('#practice-run-content')).toBeHidden();
   expect(errors).toEqual([]);
 });

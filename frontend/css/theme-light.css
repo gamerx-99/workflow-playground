@@ -8,7 +8,7 @@ html.light .bg-slate-900 { background-color: #ffffff; }
 html.light .bg-slate-800 { background-color: #f1f5f9; }
 html.light .bg-slate-700 { background-color: #e2e8f0; }
 html.light .bg-slate-950\/50, html.light .bg-slate-950\/60, html.light .bg-slate-950\/70, html.light .bg-slate-950\/80 { background-color: rgba(248, 250, 252, 0.9); }
-html.light .bg-slate-900\/90, html.light .bg-slate-900\/95 { background-color: rgba(255, 255, 255, 0.96); }
+html.light .bg-slate-900\/80, html.light .bg-slate-900\/90, html.light .bg-slate-900\/95 { background-color: rgba(255, 255, 255, 0.96); }
 html.light .from-slate-900, html.light .via-slate-900, html.light .to-slate-900 { --tw-gradient-from: #ffffff; --tw-gradient-to: #ffffff; }
 html.light .via-indigo-950\/40, html.light .via-indigo-950\/50 { --tw-gradient-stops: #ffffff, #eef2ff, #ffffff; }
 html.light .via-purple-950\/30 { --tw-gradient-stops: #ffffff, #faf5ff, #ffffff; }
