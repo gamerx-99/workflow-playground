@@ -100,7 +100,7 @@ function renderInspector() {
               </div>
             `;
           }
-        }).join('')}
+        }).join(''))}
       </div>
 
       <!-- Variable Quick Insert Pills with Thai Meaning -->
