@@ -1,7 +1,7 @@
 // ---------------------------------------------------------
 // 3. STATE MANAGEMENT
 // ---------------------------------------------------------
-let currentAppMode = 'home'; // 'home' | 'practice' | 'studio'
+let currentAppMode = 'home'; // 'home' | 'roadmap' | 'practice' | 'studio'
 let currentLevelId = 1;
 let nodes = [];
 let connections = [];
@@ -95,7 +95,7 @@ async function switchView(mode, optLevelId = null) {
   currentAppMode = mode;
 
   // อัปเดตปุ่ม Nav ด้านบน
-  ['home', 'practice', 'studio'].forEach(m => {
+  ['home', 'roadmap', 'practice', 'studio'].forEach(m => {
     const btn = document.getElementById(`nav-tab-${m}`);
     const mobileBtn = document.getElementById(`mobile-nav-tab-${m}`);
     const isActive = m === mode;
@@ -111,6 +111,7 @@ async function switchView(mode, optLevelId = null) {
   });
 
   const homeView = document.getElementById('view-home');
+  const roadmapView = document.getElementById('view-roadmap');
   const workspaceView = document.getElementById('view-workspace');
   const practiceControls = document.getElementById('practice-controls');
   const studioControls = document.getElementById('studio-controls');
@@ -119,13 +120,24 @@ async function switchView(mode, optLevelId = null) {
   if (mode === 'home') {
     closeBlockPopover();
     if (homeView) homeView.classList.remove('hidden');
+    if (roadmapView) roadmapView.classList.add('hidden');
     if (workspaceView) workspaceView.classList.add('hidden');
     await renderHomeView();
     return;
   }
 
+  if (mode === 'roadmap') {
+    closeBlockPopover();
+    if (homeView) homeView.classList.add('hidden');
+    if (roadmapView) roadmapView.classList.remove('hidden');
+    if (workspaceView) workspaceView.classList.add('hidden');
+    await renderRoadmapView();
+    return;
+  }
+
   // เข้าสู่ Workspace
   if (homeView) homeView.classList.add('hidden');
+  if (roadmapView) roadmapView.classList.add('hidden');
   if (workspaceView) workspaceView.classList.remove('hidden');
 
   if (mode === 'practice') {
@@ -144,6 +156,11 @@ async function switchView(mode, optLevelId = null) {
     renderPalette();
     switchLeftSidebarTab('palette'); // Studio ไม่มีโจทย์ — เปิดคลังบล็อกให้เลย (เดิมแผงซ้ายว่างเปล่า)
     await loadStudioProject();
+  }
+
+  // บนมือถือ ให้ปิด Left Panel เสมอเมื่อเข้าสู่ Workspace เพื่อไม่ให้บัง Canvas
+  if (typeof isMobile === 'function' && isMobile()) {
+    closeLeftPanel();
   }
 
   // จัดตำแหน่งมุมมอง Canvas

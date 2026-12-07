@@ -29,6 +29,15 @@ function openBlockPopover() {
   popoverNodeId = selectedNodeId;
 
   document.getElementById('block-popover-title').textContent = `${def.icon} #${node.id} ${def.title}`;
+  const wireBtn = document.getElementById('popover-wire-btn');
+  if (wireBtn) {
+    const nodeOutputs = typeof getNodeOutputs === 'function' ? getNodeOutputs(node, def) : (def.outputs || []);
+    if (nodeOutputs.length > 0) {
+      wireBtn.classList.remove('hidden');
+    } else {
+      wireBtn.classList.add('hidden');
+    }
+  }
   pop.classList.remove('hidden');
   positionBlockPopover();
 }
@@ -51,6 +60,23 @@ function clampToWindow(left, top, width, height) {
 function positionBlockPopover() {
   if (!isBlockPopoverOpen()) return;
   const pop = document.getElementById('block-popover');
+  if (!pop) return;
+
+  // บนจอมือถือ (< 640px) วางเป็น Bottom Sheet ติดขอบล่างเสมอ เพื่อให้กดง่ายและไม่ล้นจอ
+  if (window.innerWidth < 640) {
+    pop.style.left = '0px';
+    pop.style.right = '0px';
+    pop.style.top = 'auto';
+    pop.style.bottom = '0px';
+    pop.style.width = '100%';
+    return;
+  }
+
+  // เดสก์ท็อป: ล้างสไตล์ Bottom Sheet ที่อาจค้างจากจอแคบ
+  pop.style.right = '';
+  pop.style.bottom = '';
+  pop.style.width = '';
+
   const pw = pop.offsetWidth;
   const ph = pop.offsetHeight;
 
@@ -93,6 +119,7 @@ function initBlockPopover() {
 
   let drag = null;
   header.addEventListener('pointerdown', (e) => {
+    if (window.innerWidth < 640) return; // บนมือถือเป็น Bottom Sheet ติดขอบล่าง ไม่ต้องลาก header
     if (e.target.closest('button')) return; // ปุ่มปิดต้องกดได้ตามปกติ
     const rect = pop.getBoundingClientRect();
     drag = { dx: e.clientX - rect.left, dy: e.clientY - rect.top };
@@ -117,3 +144,12 @@ function initBlockPopover() {
 }
 
 window.addEventListener('DOMContentLoaded', initBlockPopover);
+
+function startWiringFromSelectedNode() {
+  if (!selectedNodeId) return;
+  const id = selectedNodeId;
+  closeBlockPopover();
+  if (typeof startWiringFromNode === 'function') {
+    startWiringFromNode(id);
+  }
+}

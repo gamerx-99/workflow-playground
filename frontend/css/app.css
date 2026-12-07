@@ -15,6 +15,7 @@ html, body, #workspace-viewport, #canvas-world {
 .workflow-node {
   cursor: move !important;
   user-select: none;
+  touch-action: none; /* ป้องกัน browser scroll ตอนกำลังลากย้ายบล็อกบนจอมือถือ */
   transition: box-shadow 0.15s ease, border-color 0.15s ease;
 }
 .workflow-node:hover {
@@ -33,12 +34,26 @@ html, body, #workspace-viewport, #canvas-world {
 }
 
 .port-dot {
+  position: relative;
   width: 16px;
   height: 16px;
   border-radius: 9999px;
   transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
   cursor: pointer !important;
   z-index: 30;
+  touch-action: manipulation;
+}
+/* ขยายพื้นที่แตะสำหรับนิ้วมือบนจอมือถือ (Hit area 38x38px) */
+.port-dot::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
+  pointer-events: auto;
 }
 .port-dot:hover {
   transform: scale(1.4);
@@ -115,15 +130,56 @@ html, body, #workspace-viewport, #canvas-world {
 }
 
 /* ================= RESPONSIVE ADJUSTMENTS ================= */
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   #left-sidebar {
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    z-index: 40;
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.8), 0 8px 10px -6px rgba(0, 0, 0, 0.8);
+    position: fixed !important;
+    left: 0 !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    width: 88vw !important;
+    max-width: 340px !important;
+    z-index: 50 !important;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(51, 65, 85, 0.6) !important;
+    transform: translateX(-100%);
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    display: flex !important;
   }
+  #left-sidebar.mobile-open {
+    transform: translateX(0) !important;
+  }
+  #left-sidebar.mobile-closed {
+    transform: translateX(-100%) !important;
+  }
+  #sidebar-backdrop {
+    z-index: 45;
+  }
+}
+
+/* ================= MOBILE BOTTOM SHEET: BLOCK POPOVER ================= */
+@media (max-width: 639px) {
+  #block-popover {
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    top: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+    border-bottom: none !important;
+    border-top: 1px solid rgba(99, 102, 241, 0.4) !important;
+    max-height: 75vh !important;
+    z-index: 55 !important;
+    box-shadow: 0 -12px 35px rgba(0, 0, 0, 0.85) !important;
+    animation: sheetSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  }
+}
+@keyframes sheetSlideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
 }
 
 /* tooltip ที่ซ่อนอยู่ (::after) ยังนับเป็นเนื้อหาที่ล้นหน้าจอได้ ทำให้ body ถูกเลื่อนไปด้านข้างเองหลายสิบพิกเซล
@@ -206,4 +262,24 @@ html, body {
 }
 #block-popover-header {
   touch-action: none;
+}
+
+
+/* ================= TAP-TO-CONNECT WIRING STYLES ================= */
+.workflow-node.wire-source {
+  border-color: #34d399 !important;
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.6), 0 20px 30px -8px rgba(0, 0, 0, 0.9) !important;
+}
+
+.workflow-node.wire-target-candidate {
+  border-color: #818cf8 !important;
+  box-shadow: 0 0 0 2px rgba(129, 140, 248, 0.5), 0 12px 20px -6px rgba(0, 0, 0, 0.7) !important;
+  cursor: pointer !important;
+}
+
+.workflow-node.wire-target-candidate:hover,
+.workflow-node.wire-target-candidate:active {
+  border-color: #34d399 !important;
+  box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.8), 0 20px 30px -8px rgba(16, 185, 129, 0.4) !important;
+  transform: translateY(-2px);
 }
