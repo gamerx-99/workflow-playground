@@ -34,9 +34,9 @@ html.light .text-purple-300 { color: #7e22ce; }
 html.light .text-sky-300 { color: #0369a1; }
 html.light .placeholder-slate-500::placeholder, html.light ::placeholder { color: #94a3b8; }
 
-/* ปุ่ม/ป้ายที่พื้นหลังเป็นสีเข้ม ต้องคงตัวอักษรขาว */
-html.light :is(.bg-indigo-500,.bg-indigo-600,.bg-emerald-500,.bg-emerald-600,.bg-purple-500,.bg-purple-600,.bg-sky-500,.bg-sky-600,.bg-orange-600,.bg-rose-600,[class*="bg-gradient"]).text-white,
-html.light :is(.bg-indigo-500,.bg-indigo-600,.bg-emerald-500,.bg-emerald-600,.bg-purple-500,.bg-purple-600,.bg-sky-500,.bg-sky-600,.bg-orange-600,.bg-rose-600,[class*="bg-gradient"]) :is(.text-white,.text-slate-950,.text-slate-100,.text-slate-200,.text-slate-300) { color: #ffffff; }
+/* ปุ่ม/ป้ายที่พื้นหลังเป็นสีเข้ม ต้องคงตัวอักษรขาว (ไล่เฉดนับเฉพาะที่เริ่มจากสีเข้ม ไม่รวมกล่องพื้นสว่างอย่าง from-slate-900) */
+html.light :is(.bg-indigo-500,.bg-indigo-600,.bg-emerald-500,.bg-emerald-600,.bg-purple-500,.bg-purple-600,.bg-sky-500,.bg-sky-600,.bg-orange-600,.bg-rose-600,[class*="bg-gradient"]:is([class*="from-indigo-5"],[class*="from-indigo-6"],[class*="from-purple-5"],[class*="from-purple-6"],[class*="from-emerald-5"],[class*="from-emerald-6"],[class*="from-cyan-5"],[class*="from-cyan-6"],[class*="from-sky-"],[class*="from-rose-"],[class*="from-orange-"])).text-white,
+html.light :is(.bg-indigo-500,.bg-indigo-600,.bg-emerald-500,.bg-emerald-600,.bg-purple-500,.bg-purple-600,.bg-sky-500,.bg-sky-600,.bg-orange-600,.bg-rose-600,[class*="bg-gradient"]:is([class*="from-indigo-5"],[class*="from-indigo-6"],[class*="from-purple-5"],[class*="from-purple-6"],[class*="from-emerald-5"],[class*="from-emerald-6"],[class*="from-cyan-5"],[class*="from-cyan-6"],[class*="from-sky-"],[class*="from-rose-"],[class*="from-orange-"])) :is(.text-white,.text-slate-950,.text-slate-100,.text-slate-200,.text-slate-300) { color: #ffffff; }
 
 /* พื้นสีโปร่งแสงเดิมเป็นโทนมืด → ใช้สีอ่อนแทน */
 html.light .bg-emerald-950\/30, html.light .bg-emerald-950\/40 { background-color: #ecfdf5; }
