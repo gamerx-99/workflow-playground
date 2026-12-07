@@ -1,0 +1,14 @@
+{
+  "name": "workflow-automation-lab",
+  "private": true,
+  "scripts": {
+    "test": "node scripts/test-unit.cjs",
+    "test:ui": "playwright test",
+    "dev": "node scripts/dev-server.cjs",
+    "assets:icons": "node scripts/build-icons.cjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "lucide-static": "^1.88.0"
+  }
+}

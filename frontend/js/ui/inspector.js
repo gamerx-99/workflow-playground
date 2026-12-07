@@ -62,14 +62,14 @@ function renderInspector() {
           const val = node.config[f.key] !== undefined ? node.config[f.key] : '';
           const isPrimary = f.key === def.primaryField;
           const labelBadge = isPrimary
-            ? `<span class="ml-1 px-1.5 py-0.5 text-[9px] rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">ช่องใส่ตัวแปรหลัก</span>`
+            ? `<span aria-hidden="true" class="ml-1 px-1.5 py-0.5 text-[9px] rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">ช่องใส่ตัวแปรหลัก</span>`
             : '';
 
           if (f.type === 'select') {
             return `
               <div>
-                <label class="block text-[11px] font-semibold text-slate-300 mb-1">${f.label}</label>
-                <select onchange="updateNodeConfig(${node.id}, '${f.key}', this.value)"
+                <label for="field-${node.id}-${f.key}" class="block text-[11px] font-semibold text-slate-300 mb-1">${f.label}</label>
+                <select id="field-${node.id}-${f.key}" onchange="updateNodeConfig(${node.id}, '${f.key}', this.value)"
                   class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-indigo-500">
                   ${f.options.map(opt => `
                     <option value="${opt.value}" ${val === opt.value ? 'selected' : ''}>${opt.label}</option>
@@ -80,7 +80,7 @@ function renderInspector() {
           } else if (f.type === 'textarea') {
             return `
               <div>
-                <label class="block text-[11px] font-semibold text-slate-200 mb-1">${f.label} ${labelBadge}</label>
+                <label for="field-${node.id}-${f.key}" class="block text-[11px] font-semibold text-slate-200 mb-1">${f.label} ${labelBadge}</label>
                 <textarea id="field-${node.id}-${f.key}" rows="3"
                   onfocus="setFocusedField('${f.key}')"
                   oninput="updateNodeConfig(${node.id}, '${f.key}', this.value)"
@@ -91,7 +91,7 @@ function renderInspector() {
           } else {
             return `
               <div>
-                <label class="block text-[11px] font-semibold text-slate-200 mb-1">${f.label} ${labelBadge}</label>
+                <label for="field-${node.id}-${f.key}" class="block text-[11px] font-semibold text-slate-200 mb-1">${f.label} ${labelBadge}</label>
                 <input id="field-${node.id}-${f.key}" type="text" value="${escapeHtml(val)}"
                   onfocus="setFocusedField('${f.key}')"
                   oninput="updateNodeConfig(${node.id}, '${f.key}', this.value)"

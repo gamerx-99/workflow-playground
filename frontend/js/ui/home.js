@@ -112,7 +112,7 @@ async function renderHomeView() {
           </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="home-tracks-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           ${displayTracks.map(track => {
             const trackLevels = track.levelIds.map(id => allLevels.find(l => String(l.id) === String(id))).filter(Boolean);
             const doneCount = trackLevels.filter(l => passed.includes(l.id)).length;
@@ -143,24 +143,7 @@ async function renderHomeView() {
                     <div class="h-full bg-emerald-500 transition-all" style="width: ${trackPercent}%"></div>
                   </div>
 
-                  <!-- Mini Level Pills List -->
-                  <div class="pt-1 flex flex-wrap gap-1.5 max-h-32 overflow-y-auto">
-                    ${trackLevels.map((lvl, idx) => {
-                      const isPassed = passed.includes(lvl.id);
-                      const isNext = firstUnfinished && firstUnfinished.id === lvl.id;
-                      return `
-                        <button onclick="switchView('practice', ${typeof lvl.id === 'string' ? `'${lvl.id}'` : lvl.id})"
-                          class="px-2 py-1 rounded-lg text-[10px] font-medium border flex items-center gap-1 transition cursor-pointer ${
-                            isPassed ? 'bg-emerald-950/40 border-emerald-500/30 text-emerald-300 hover:border-emerald-400'
-                            : isNext ? 'bg-amber-950/40 border-amber-500/40 text-amber-300 hover:border-amber-300 animate-pulse'
-                            : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700 hover:text-slate-200'
-                          }" title="${escapeHtml(lvl.title)}">
-                          <span>${isPassed ? '✅' : isNext ? '👉' : '▫️'}</span>
-                          <span class="truncate max-w-[100px]">${escapeHtml(lvl.shortName)}</span>
-                        </button>
-                      `;
-                    }).join('')}
-                  </div>
+
                 </div>
 
                 <div class="pt-4 mt-3 border-t border-slate-800/80 flex items-center justify-between">
@@ -172,6 +155,7 @@ async function renderHomeView() {
               </div>
             `;
           }).join('')}
+          <div class="home-workflow-art"><img src="assets/workflow-3d.png" width="373" height="168" alt="ภาพ 3D ฟอร์ม ฐานข้อมูล และแชทที่เชื่อมต่อกัน" loading="lazy"></div>
         </div>
       </section>
 
@@ -198,6 +182,8 @@ async function renderHomeView() {
         </div>
       </section>
 
+      ${renderTechCrew()}
+      <footer class="lab-credit">Icons by <a href="https://iconsaga.com" target="_blank" rel="noopener noreferrer">IconSaga</a> · Additional icons by Lucide</footer>
     </div>
   `;
 }

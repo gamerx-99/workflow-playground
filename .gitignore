@@ -53,3 +53,8 @@ __pycache__/
 
 # Local secrets
 test_thirx.py
+
+# Browser verification artifacts
+/test-results/
+/playwright-report/
+/outputs/

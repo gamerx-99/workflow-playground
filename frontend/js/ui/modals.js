@@ -93,7 +93,7 @@ function showCheckResult(result) {
         <p class="text-xs text-slate-400">ผ่าน ${result.score} จาก ${result.total} เกณฑ์ทดสอบ</p>
       </div>
     </div>
-    <button onclick="closeLevelCheckModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold cursor-pointer">✕</button>
+    <button onclick="closeLevelCheckModal()" aria-label="ปิดผลตรวจ" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold cursor-pointer">✕</button>
   `;
 
   document.getElementById('level-check-body').innerHTML = `

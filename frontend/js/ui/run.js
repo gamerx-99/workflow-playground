@@ -29,6 +29,7 @@ function closeRunModal() {
 
 function clearRunResult() {
   lastRun = null;
+  if (typeof renderPracticeResults === 'function') renderPracticeResults(null);
   renderCanvas();
   closeRunModal();
 }
@@ -41,6 +42,7 @@ function runSimulation() {
 
   lastRun = simulateFlow({ nodes, connections }, BLOCK_CATALOG, { scenarios });
   renderRunResult(lastRun);
+  if (typeof renderPracticeResults === 'function') renderPracticeResults(lastRun);
   renderCanvas();
 }
 
