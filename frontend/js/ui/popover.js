@@ -38,7 +38,7 @@ function openBlockPopover() {
       wireBtn.classList.add('hidden');
     }
   }
-  pop.classList.remove('hidden');
+  pop.classList.remove('hidden', 'inspector-empty');
   positionBlockPopover();
   revealNodeAboveSheet();
 }
@@ -59,6 +59,12 @@ function revealNodeAboveSheet() {
 }
 
 function closeBlockPopover() {
+  if (typeof isPracticeDocked === 'function' && isPracticeDocked()) {
+    popoverNodeId = null;
+    popoverManualPos = null;
+    showPracticeInspectorEmpty();
+    return;
+  }
   const pop = document.getElementById('block-popover');
   if (pop) pop.classList.add('hidden');
   popoverNodeId = null;
@@ -74,6 +80,7 @@ function clampToWindow(left, top, width, height) {
 
 // วางหน้าต่างให้อยู่ข้างบล็อกที่เลือก โดยไม่ทับบล็อกถ้าเป็นไปได้ และไม่ล้นหน้าจอ
 function positionBlockPopover() {
+  if (typeof isPracticeDocked === 'function' && isPracticeDocked()) return;
   if (!isBlockPopoverOpen()) return;
   const pop = document.getElementById('block-popover');
   if (!pop) return;
@@ -135,7 +142,7 @@ function initBlockPopover() {
 
   let drag = null;
   header.addEventListener('pointerdown', (e) => {
-    if (window.innerWidth < 640) return; // บนมือถือเป็น Bottom Sheet ติดขอบล่าง ไม่ต้องลาก header
+    if (window.innerWidth < 640 || (typeof isPracticeDocked === 'function' && isPracticeDocked())) return;
     if (e.target.closest('button')) return; // ปุ่มปิดต้องกดได้ตามปกติ
     const rect = pop.getBoundingClientRect();
     drag = { dx: e.clientX - rect.left, dy: e.clientY - rect.top };

@@ -44,20 +44,20 @@ function renderPalette() {
             }
 
             return `
-              <div draggable="true"
+              <button type="button" draggable="true"
                    ondragstart="onPaletteDragStart(event, '${item.type}')"
                    onclick="addNodeToCanvas('${item.type}')"
-                   class="${tipText ? 'tip ' : ''}p-2 rounded-xl border ${colorMap[item.color]} cursor-pointer transition flex items-center gap-2.5 group"
+                   class="${tipText ? 'tip ' : ''}w-full text-left p-2 rounded-xl border ${colorMap[item.color]} cursor-pointer transition flex items-center gap-2.5 group"
                    ${tipText ? `data-tip="${escapeHtml(tipText)}" data-tip-pos="top" data-tip-edge="left"` : ''}>
                 <div class="w-7 h-7 rounded-lg bg-slate-900 flex items-center justify-center text-base shrink-0 group-hover:scale-110 transition">
                   ${item.icon}
                 </div>
                 <div class="min-w-0 flex-1">
-                  <div class="text-xs font-semibold text-slate-100 truncate">${displayTitle}</div>
+                  <div class="text-xs font-semibold text-slate-100 truncate">${escapeHtml(displayTitle)}</div>
                   <div class="text-[10px] text-slate-400 truncate">${item.badge}</div>
                 </div>
                 <span class="text-xs opacity-60 group-hover:opacity-100 font-bold">+</span>
-              </div>
+              </button>
             `;
           }).join('')}
         </div>

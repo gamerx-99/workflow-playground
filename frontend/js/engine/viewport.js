@@ -152,6 +152,7 @@ function centerCanvasView(smooth = false, moveNodes = true) {
     return;
   }
   if (moveNodes) recenterNodesInWorld();
+  if (moveNodes && typeof fitPracticeCanvas === 'function') fitPracticeCanvas();
   const c = contentCenterInWorld();
   scrollWorldPointToCenter(c.x, c.y, smooth);
 }
@@ -160,6 +161,7 @@ function centerCanvasView(smooth = false, moveNodes = true) {
 function centerCanvasViewByButton() {
   const moved = recenterNodesInWorld();
   if (moved) saveCurrentLevelToStorage();
+  if (typeof fitPracticeCanvas === 'function') fitPracticeCanvas();
   const c = contentCenterInWorld();
   scrollWorldPointToCenter(c.x, c.y, true);
 }

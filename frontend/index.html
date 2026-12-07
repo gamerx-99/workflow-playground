@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Workflow Automation Lab — ที่ฝึก & ที่ออกแบบระบบ Automation (Phase 4)</title>
+  <title>Workflow Lab — ฝึกสร้างระบบทำงานอัตโนมัติ</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link href="css/app.css" rel="stylesheet">
   <link href="css/theme-light.css" rel="stylesheet">
+  <link href="css/lab-ui.css" rel="stylesheet">
 </head>
 <body class="bg-slate-950 text-slate-100 h-screen w-screen overflow-hidden flex flex-col select-none">
 
@@ -28,7 +29,7 @@
         <div class="hidden xl:block">
           <div class="flex items-center gap-1.5">
             <h1 class="font-bold text-sm tracking-tight text-white group-hover:text-indigo-300 transition">Workflow Lab</h1>
-            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">Phase 4</span>
+
           </div>
         </div>
       </div>
@@ -87,7 +88,7 @@
       <div id="backend-status-badge" data-tip-edge="right" class="shrink-0"></div>
 
       <!-- Mobile Hamburger Menu Button -->
-      <button onclick="toggleMobileNav()" class="sm:hidden px-2 py-1.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 text-sm cursor-pointer">
+      <button onclick="toggleMobileNav()" aria-label="เปิดเมนูหลัก" class="sm:hidden px-2 py-1.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 text-sm cursor-pointer">
         ☰
       </button>
     </div>
@@ -602,7 +603,7 @@
             <p class="text-xs text-slate-400">ลองป้อนข้อมูลตัวอย่างเข้า Trigger แล้วดูว่าตัวแปรไหลผ่านแต่ละบล็อกอย่างไร</p>
           </div>
         </div>
-        <button onclick="closeRunModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold cursor-pointer">✕</button>
+        <button onclick="closeRunModal()" aria-label="ปิดผลจำลอง" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold cursor-pointer">✕</button>
       </div>
       <div class="px-5 pt-4 space-y-2 border-b border-slate-800 pb-3">
         <div id="run-scenarios" class="space-y-2"></div>
@@ -924,6 +925,8 @@
   <script src="js/api/supabase.js"></script>
   <script src="js/api/storage.js"></script>
   <script src="js/utils.js"></script>
+  <script src="js/ui/icon-data.js"></script>
+  <script src="js/ui/icons.js"></script>
   <script src="js/app.js"></script>
   <script src="js/engine/viewport.js"></script>
   <script src="js/engine/palette.js"></script>
@@ -938,5 +941,6 @@
   <script src="js/ui/studio.js"></script>
   <script src="js/ui/tour.js"></script>
   <script src="js/ui/auth.js"></script>
+  <script src="js/ui/practice.js"></script>
 </body>
 </html>

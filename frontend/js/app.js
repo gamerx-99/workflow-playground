@@ -93,6 +93,7 @@ window.addEventListener('DOMContentLoaded', async () => {
 // ---------------------------------------------------------
 async function switchView(mode, optLevelId = null) {
   currentAppMode = mode;
+  document.body.dataset.appMode = mode;
 
   // อัปเดตปุ่ม Nav ด้านบน
   ['home', 'roadmap', 'practice', 'studio'].forEach(m => {
@@ -145,7 +146,6 @@ async function switchView(mode, optLevelId = null) {
     if (studioControls) studioControls.classList.add('hidden');
     if (missionBar) missionBar.classList.remove('hidden');
 
-    renderPalette();
     const targetId = optLevelId !== null ? optLevelId : currentLevelId;
     await loadLevelState(targetId);
   } else if (mode === 'studio') {
@@ -169,6 +169,7 @@ async function switchView(mode, optLevelId = null) {
 
 function saveCurrentLevelToStorage() {
   lastRun = null;
+  if (typeof renderPracticeResults === 'function') renderPracticeResults(null);
   if (currentAppMode === 'studio') {
     scheduleStudioAutosave();
   } else {
@@ -208,7 +209,8 @@ async function loadLevelState(levelId) {
   updateTemplateButtonState(levelObj);
 
   renderLevelTabs(allLevels);
-  renderLeftSidebarMissionTab(levelObj);
+  await renderLeftSidebarMissionTab(levelObj);
+  if (typeof renderPracticeOverview === 'function') renderPracticeOverview(levelObj);
 
   lastRun = null;
   if (typeof updateSubmitResultChip === 'function') updateSubmitResultChip(null); // เปลี่ยนด่าน = ล้างคะแนนของด่านก่อนหน้า
@@ -219,6 +221,7 @@ async function loadLevelState(levelId) {
   connections = saved ? saved.connections : initial.connections;
   nextNodeId = saved ? saved.nextNodeId : Math.max(0, ...nodes.map(n => n.id)) + 1;
 
+  renderPalette();
   renderCanvas();
   renderInspector();
   centerCanvasView(); // เปิดด่านแล้วเริ่มที่กึ่งกลางของงาน
@@ -372,6 +375,7 @@ async function renderLeftSidebarMissionTab(levelObj) {
 
     </div>
   `;
+  if (typeof renderPracticeObjectives === 'function') renderPracticeObjectives(levelObj);
 }
 
 function revealNextHintStep(levelId, step) {

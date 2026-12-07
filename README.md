@@ -1,5 +1,20 @@
 # Workflow Automation Lab
 
+## Workflow Lab UI
+
+The approved light UI uses local vector icons, the 3D workflow illustration and 16 individually downloadable chibi PNGs. Open **n8n Tech Crew** on Home to view the characters. The practice workspace shows lesson requirements, a docked inspector on large screens and actual simulation results below the canvas; mobile keeps drawers and the block settings sheet. Results reset when the flow changes.
+
+Local development and verification:
+
+```bash
+npm ci
+npm run dev
+npm test
+npm run test:ui
+```
+
+The dev server listens only on `127.0.0.1:5173`; browser tests start and stop their own server on `127.0.0.1:5187`. If Chromium is not installed, run `npx playwright install chromium`. `npm test` runs the local suites without connecting to Supabase. The existing `node tests/phase7_supabase.test.js` is an optional live-environment check and requires configured cloud connectivity; it is excluded from the default local run. Artwork credits and icon regeneration instructions are in `frontend/assets/README.md`.
+
 ## โครงสร้าง
 
 ```
