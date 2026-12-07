@@ -41,15 +41,19 @@ async function renderHomeView() {
         <div class="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
           <div class="space-y-2 max-w-2xl">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 text-xs font-semibold">
-              <span>⚡ Workflow Automation Lab</span>
+              <span>⚡ Workflow Lab</span>
               <span class="text-slate-500">•</span>
-              <span>เวอร์ชันใหม่ Phase 4</span>
+              <span>ฝึกได้ฟรี</span>
             </div>
             <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              ที่ฝึกและที่ออกแบบระบบ <span class="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-indigo-300 to-purple-400">Workflow Automation</span>
+              ฝึกทำ <span class="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-indigo-300 to-purple-400">ระบบทำงานอัตโนมัติ</span> ด้วยการลากบล็อกมาต่อกัน
             </h1>
             <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
-              ฝึกฝนตั้งแต่พื้นฐานตัวแปร เงื่อนไข การจัดการข้อมูล วนลูป AI ไปจนถึงเคสธุรกิจจริง พร้อมสตูดิโออิสระสำหรับออกแบบและสร้างด่านแบ่งปันผู้อื่น
+              เริ่มจากง่ายๆ เช่น รับข้อมูลจากฟอร์มแล้วแจ้งเตือนเข้าแชท ค่อยๆ ฝึกไปจนถึงงานจริงของธุรกิจ ไม่ต้องเขียนโค้ด และยังสร้างโจทย์เองให้เพื่อนลองเล่นได้ด้วย
+            </p>
+            <p class="text-slate-400 text-xs leading-relaxed">
+              <b class="text-slate-200">Workflow</b> คือลำดับขั้นตอนที่ให้คอมพิวเตอร์ทำแทนเราโดยอัตโนมัติ เช่น มีคนสั่งของ → บันทึกลงตาราง → ส่งข้อความบอกเรา
+              ส่วน <b class="text-slate-200">n8n</b> เป็นโปรแกรมฟรีที่ใช้สร้างขั้นตอนแบบนี้ โปรเจกต์ที่ทำที่นี่กดส่งออกไปใช้ใน n8n ได้เลย
             </p>
           </div>
 
@@ -98,9 +102,14 @@ async function renderHomeView() {
             </h2>
             <p class="text-xs text-slate-400">เลือกสายที่คุณสนใจ หรือกดเข้าทำด่านที่แนะนำ</p>
           </div>
-          <button onclick="switchView('studio')" class="hidden sm:inline-flex items-center gap-1.5 text-xs text-cyan-400 hover:text-cyan-300 font-medium">
-            <span>🎨 ไปยังโหมดออกแบบ Studio ➔</span>
-          </button>
+          <div class="hidden sm:flex items-center gap-4">
+            <button onclick="switchView('roadmap')" class="inline-flex items-center gap-1.5 text-xs text-indigo-300 hover:text-indigo-200 font-medium">
+              <span>🗺️ ดู Roadmap →</span>
+            </button>
+            <button onclick="switchView('studio')" class="inline-flex items-center gap-1.5 text-xs text-cyan-400 hover:text-cyan-300 font-medium">
+              <span>🎨 ไปยัง Studio →</span>
+            </button>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -172,9 +181,9 @@ async function renderHomeView() {
           <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-purple-500/10 text-purple-300 border border-purple-500/30 text-xs font-medium">
             <span>🎨 Studio & Level Creator</span>
           </div>
-          <h3 class="text-lg font-bold text-white">ต้องการออกแบบ Flow อิสระ หรือสร้างด่านส่งให้เพื่อนเล่น?</h3>
+          <h3 class="text-lg font-bold text-white">อยากออกแบบเองอย่างอิสระ หรือสร้างโจทย์ให้เพื่อนเล่น?</h3>
           <p class="text-xs text-slate-300 leading-relaxed max-w-xl">
-            ใช้โหมดสตูดิโอ (Studio) เพื่อต่อ Flow ได้ไม่จำกัด บันทึกได้หลายโปรเจกต์ นำเข้าและส่งออกเป็นไฟล์ JSON และมีตัวช่วยสร้างด่านแบบฝึกหัดพร้อมคำนวณเกณฑ์ตรวจคำตอบให้อัตโนมัติ!
+            ในโหมด Studio ต่อบล็อกได้ตามใจ เก็บได้หลายโปรเจกต์ บันทึกเป็นไฟล์เพื่อส่งต่อหรือเปิดใช้ภายหลัง และมีตัวช่วยสร้างโจทย์ที่ตรวจคำตอบให้เองด้วย
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-3 shrink-0">

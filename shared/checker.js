@@ -268,7 +268,7 @@ function levelHint(level, catalog) {
   if (level.hint) return level.hint;
   if (level.mode === 'predict') return '💡 ไล่ตามเส้นเชื่อมจาก Trigger ทีละบล็อก แล้วเช็คเงื่อนไขของแต่ละบล็อกกับข้อมูลตัวอย่าง';
   const labels = checkFlow(level, { nodes: [], connections: [] }, catalog).items.map(i => i.label);
-  return `💡 <b>โพยด่านนี้ (สิ่งที่ต้องทำให้ครบ):</b><br>${labels.map((l, i) => `${i + 1}. ${l}`).join('<br>')}`;
+  return `💡 <b>แนวทางของด่าน (สิ่งที่ต้องทำให้ครบ):</b><br>${labels.map((l, i) => `${i + 1}. ${l}`).join('<br>')}`;
 }
 
 // ---------------------------------------------------------

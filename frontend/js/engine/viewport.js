@@ -1,8 +1,56 @@
 // ---------------------------------------------------------
 // 5. SIDEBAR TOGGLES & ZOOM / PAN & RESPONSIVE
 // ---------------------------------------------------------
-function toggleLeftPanel() {
-  document.getElementById('left-sidebar').classList.toggle('hidden');
+function isMobile() {
+  return typeof window !== 'undefined' && window.innerWidth < 768;
+}
+
+function toggleLeftPanel(forceTab) {
+  const sidebar = document.getElementById('left-sidebar');
+  if (!sidebar) return;
+
+  if (isMobile()) {
+    if (sidebar.classList.contains('mobile-open')) {
+      closeLeftPanel();
+    } else {
+      openLeftPanel(forceTab);
+    }
+  } else {
+    sidebar.classList.toggle('hidden');
+    if (forceTab && typeof switchLeftSidebarTab === 'function') {
+      switchLeftSidebarTab(forceTab);
+    }
+  }
+}
+
+function openLeftPanel(tab) {
+  const sidebar = document.getElementById('left-sidebar');
+  const backdrop = document.getElementById('sidebar-backdrop');
+  if (!sidebar) return;
+
+  sidebar.classList.remove('hidden');
+  if (isMobile()) {
+    sidebar.classList.remove('mobile-closed');
+    sidebar.classList.add('mobile-open');
+    if (backdrop) backdrop.classList.remove('hidden');
+  }
+  if (tab && typeof switchLeftSidebarTab === 'function') {
+    switchLeftSidebarTab(tab);
+  }
+}
+
+function closeLeftPanel() {
+  const sidebar = document.getElementById('left-sidebar');
+  const backdrop = document.getElementById('sidebar-backdrop');
+  if (!sidebar) return;
+
+  if (isMobile()) {
+    sidebar.classList.remove('mobile-open');
+    sidebar.classList.add('mobile-closed');
+    if (backdrop) backdrop.classList.add('hidden');
+  } else {
+    sidebar.classList.add('hidden');
+  }
 }
 
 function toggleMobileNav() {

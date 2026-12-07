@@ -111,6 +111,14 @@ function addNodeToCanvas(blockType, x, y) {
   saveCurrentLevelToStorage();
   renderCanvas();
   renderInspector();
+
+  // บนจอมือถือ: ปิดแผงคลังบล็อกอัตโนมัติเพื่อให้ผู้ใช้เห็นบล็อกที่เพิ่งวางบนกระดานทันที
+  if (typeof window !== 'undefined' && window.innerWidth < 768) {
+    if (typeof closeLeftPanel === 'function') closeLeftPanel();
+    if (typeof scrollWorldPointToCenter === 'function') {
+      scrollWorldPointToCenter(newNode.x + 120, newNode.y + 60, true);
+    }
+  }
 }
 
 function deleteNode(nodeId, evt) {

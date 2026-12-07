@@ -19,8 +19,8 @@ WF.levels.conditions = [
     difficulty: 2,
     shortName: 'ด่าน 14: IF ยอดสูง',
     badge: 'ด่านที่ 14 • IF / Else สองสายแยกข้อความ',
-    title: 'ยอดโอน >= 5,000 บาท แจ้งทีม VIP, น้อยกว่านั้นแจ้งแอดมินทั่วไป',
-    desc: 'ตั้ง IF ให้ถูกทั้งตัวแปร เครื่องหมาย และค่าเทียบ แล้วต่อสาย True / False ไปยัง LINE คนละกลุ่ม',
+    title: 'ยอดโอน >= 5,000 บาท แจ้งทีม VIP, น้อยกว่านั้นแจ้งทีมทั่วไป',
+    desc: 'กำหนดเงื่อนไขเปรียบเทียบในบล็อก IF เพื่อแยกสาย True / False ไปยังกลุ่มแจ้งเตือนที่เหมาะสม',
     template: {
       nodes: [
         node(1, 'trigger_form', { formName: 'ฟอร์มแจ้งโอนเงิน', triggerEvent: 'on_submit' }, 0, 0.5),
@@ -37,7 +37,7 @@ WF.levels.conditions = [
     shortName: 'ด่าน 15: Switch 3 สาย',
     badge: 'ด่านที่ 15 • Switch แยกตามประเภทบริการ',
     title: 'แยกคิวตามบริการ (ตัดผม / ทำสี / สระ-ไดร์) ไปคนละปลายทาง',
-    desc: 'Switch เทียบค่าตัวแปรกับเงื่อนไขของสาย A/B/C — ใส่ตัวแปรที่ใช้แยกสายให้ถูก แล้วต่อแต่ละสายไปยัง LINE',
+    desc: 'Switch เทียบค่าตัวแปรกับเงื่อนไขของแต่ละสาย — เลือกตัวแปรที่ต้องการคัดแยก แล้วเชื่อมต่อไปยังช่องทางแจ้งเตือนของแต่ละแผนก',
     template: SWITCH_FLOW
   },
   {
@@ -46,7 +46,7 @@ WF.levels.conditions = [
     shortName: 'ด่าน 16: IF มีคำว่า',
     badge: 'ด่านที่ 16 • IF แบบ Contains กับข้อความแชท',
     title: 'ลูกค้าทักแชทมีคำว่า "ยกเลิก" → แจ้งแอดมิน, ไม่มี → ตอบรับทั่วไป',
-    desc: 'ใช้ IF โหมด "มีคำว่า (Contains)" เช็ค {{message_text}} แล้วแยกสายแจ้งแอดมินกับตอบกลับลูกค้า',
+    desc: 'ใช้เงื่อนไขตรวจสอบข้อความที่ได้รับ เพื่อจำแนกความต้องการและแยกสายการแจ้งเตือนหรือการตอบกลับ',
     template: {
       nodes: [
         node(1, 'trigger_chat', { channel: 'LINE Official Account', eventType: 'text_message' }, 0, 0.5),
@@ -69,7 +69,7 @@ WF.levels.conditions = [
     start: SWITCH_FLOW,
     questions: [
       {
-        text: 'ลูกค้าเลือกบริการ "ตัดผม" ระบบจะส่ง LINE ไปที่ไหน?',
+        text: 'ลูกค้าเลือกบริการ "ตัดผม" ระบบจะส่งข้อความแจ้งเตือนไปที่ไหน?',
         overrides: { service_type: 'ตัดผม' },
         options: [
           { label: 'กลุ่มแอดมิน', outcome: { sheets: [], messages: ['admin_group'] } },
@@ -77,10 +77,10 @@ WF.levels.conditions = [
           { label: 'ลูกค้า (ตอบกลับแชท)', outcome: { sheets: [], messages: ['reply_customer'] } },
           { label: 'ไม่ส่งอะไรเลย', outcome: { sheets: [], messages: [] } }
         ],
-        explain: '"ตัดผม" ตรงกับสาย A → LINE กลุ่มแอดมิน'
+        explain: '"ตัดผม" ตรงกับสาย A → ข้อความแจ้งเตือนถึงกลุ่มแอดมิน'
       },
       {
-        text: 'ลูกค้าเลือกบริการ "ทำสี" ระบบจะส่ง LINE ไปที่ไหน?',
+        text: 'ลูกค้าเลือกบริการ "ทำสี" ระบบจะส่งข้อความแจ้งเตือนไปที่ไหน?',
         overrides: { service_type: 'ทำสี' },
         options: [
           { label: 'กลุ่มแอดมิน', outcome: { sheets: [], messages: ['admin_group'] } },
@@ -88,14 +88,14 @@ WF.levels.conditions = [
           { label: 'ลูกค้า (ตอบกลับแชท)', outcome: { sheets: [], messages: ['reply_customer'] } },
           { label: 'ส่งทั้งแอดมินและ VIP', outcome: { sheets: [], messages: ['admin_group', 'vip_team'] } }
         ],
-        explain: '"ทำสี" ตรงกับสาย B → LINE ทีม VIP'
+        explain: '"ทำสี" ตรงกับสาย B → ข้อความแจ้งเตือนถึงทีม VIP'
       },
       {
         text: 'ลูกค้าเลือกบริการ "ย้อมผม" (ไม่มีในรายการของ Switch) ระบบจะทำอย่างไร?',
         overrides: { service_type: 'ย้อมผม' },
         options: [
           { label: 'ส่งไปสาย C (สระ-ไดร์) เพราะเป็นสายสุดท้าย', outcome: { sheets: [], messages: ['reply_customer'] } },
-          { label: 'ส่ง LINE ถึงกลุ่มแอดมิน', outcome: { sheets: [], messages: ['admin_group'] } },
+          { label: 'ส่งข้อความแจ้งเตือนถึงกลุ่มแอดมิน', outcome: { sheets: [], messages: ['admin_group'] } },
           { label: 'ไม่ส่งอะไรเลย เพราะไม่ตรงสายไหน', outcome: { sheets: [], messages: [] } }
         ],
         explain: 'Switch ในระบบนี้ไม่มีสาย "อื่นๆ" ค่าที่ไม่ตรงจึงไม่ไปต่อ — ในงานจริงควรมีสายดักกรณีนี้'

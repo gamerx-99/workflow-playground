@@ -37,6 +37,9 @@
         <button id="nav-tab-home" onclick="switchView('home')" class="px-3 py-1.5 rounded-lg text-xs flex items-center gap-1.5 transition cursor-pointer">
           <span>🏠</span> <span>หน้าแรก</span>
         </button>
+        <button id="nav-tab-roadmap" onclick="switchView('roadmap')" class="px-3 py-1.5 rounded-lg text-xs flex items-center gap-1.5 transition cursor-pointer">
+          <span>🗺️</span> <span>Roadmap</span>
+        </button>
         <button id="nav-tab-practice" onclick="switchView('practice')" class="px-3 py-1.5 rounded-lg text-xs flex items-center gap-1.5 transition cursor-pointer">
           <span>🎯</span> <span>โหมดฝึก</span>
         </button>
@@ -91,9 +94,12 @@
 
   <!-- Mobile Dropdown Navigation -->
   <div id="mobile-nav" class="hidden sm:hidden bg-slate-900 border-b border-slate-800 p-3 space-y-2 z-40">
-    <div class="grid grid-cols-3 gap-2">
+    <div class="grid grid-cols-4 gap-2">
       <button id="mobile-nav-tab-home" onclick="switchView('home'); toggleMobileNav();" class="p-2 rounded-xl text-xs flex flex-col items-center justify-center gap-1">
         <span>🏠</span> <span>หน้าแรก</span>
+      </button>
+      <button id="mobile-nav-tab-roadmap" onclick="switchView('roadmap'); toggleMobileNav();" class="p-2 rounded-xl text-xs flex flex-col items-center justify-center gap-1">
+        <span>🗺️</span> <span>Roadmap</span>
       </button>
       <button id="mobile-nav-tab-practice" onclick="switchView('practice'); toggleMobileNav();" class="p-2 rounded-xl text-xs flex flex-col items-center justify-center gap-1">
         <span>🎯</span> <span>ฝึกฝน</span>
@@ -111,37 +117,39 @@
 
   <!-- ================= VIEW 1: HOME DASHBOARD ================= -->
   <div id="view-home" class="flex-1 overflow-y-auto bg-slate-950 hidden"></div>
+  <div id="view-roadmap" class="flex-1 overflow-y-auto bg-slate-950 hidden"></div>
 
   <!-- ================= VIEW 2: WORKSPACE (PRACTICE & STUDIO) ================= -->
   <div id="view-workspace" class="flex-1 flex flex-col overflow-hidden relative">
 
     <!-- MISSION BAR (PRACTICE MODE ONLY) -->
-    <div id="mission-bar" class="bg-slate-900/90 border-b border-slate-800/80 px-4 py-2 flex flex-wrap items-center justify-between gap-3 shrink-0 z-20">
-      <div class="flex items-center gap-2.5 flex-1 min-w-[260px]">
-        <span id="level-badge" class="px-2 py-0.5 text-[11px] font-bold rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 shrink-0">
+    <div id="mission-bar" class="bg-slate-900/90 border-b border-slate-800/80 px-2.5 sm:px-4 py-1.5 sm:py-2 flex flex-wrap items-center justify-between gap-2 sm:gap-3 shrink-0 z-20">
+      <div class="flex items-center gap-1.5 sm:gap-2.5 flex-1 min-w-[200px] cursor-pointer sm:cursor-default" onclick="if (typeof isMobile === 'function' && isMobile()) openLeftPanel('mission');">
+        <span id="level-badge" class="px-2 py-0.5 text-[10px] sm:text-[11px] font-bold rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 shrink-0">
           ด่านที่ 1
         </span>
-        <span id="level-mode" class="px-2 py-0.5 text-[11px] font-semibold rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 shrink-0"></span>
+        <span id="level-mode" class="px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-[11px] font-semibold rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 shrink-0"></span>
         <div class="truncate">
-          <span id="mission-title" class="font-semibold text-xs text-white mr-2">กำลังโหลดโจทย์...</span>
-          <span id="mission-desc" class="text-xs text-slate-400">...</span>
+          <span id="mission-title" class="font-semibold text-xs text-white mr-1.5">กำลังโหลดโจทย์...</span>
+          <span id="mission-desc" class="text-xs text-slate-400 hidden sm:inline">...</span>
+          <span class="text-[10px] text-indigo-400 sm:hidden">ℹ️ แตะดูโจทย์</span>
         </div>
       </div>
-      <div class="flex items-center gap-1.5 shrink-0 flex-nowrap">
-        <button onclick="openRunModal()" aria-label="จำลองการทำงาน" data-tip="จำลองการทำงาน&#10;ป้อนข้อมูลตัวอย่างเข้า Trigger แล้วดูข้อมูลไหลผ่านแต่ละบล็อก" data-tip-pos="bottom" class="tip h-8 px-3 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold shadow shadow-sky-600/30 transition cursor-pointer whitespace-nowrap flex items-center gap-1.5">
-          <span>▶</span><span class="hidden lg:inline">จำลอง</span>
+      <div class="flex items-center gap-1 sm:gap-1.5 shrink-0 flex-nowrap">
+        <button onclick="openRunModal()" aria-label="จำลองการทำงาน" data-tip="จำลองการทำงาน&#10;ป้อนข้อมูลตัวอย่างเข้า Trigger แล้วดูข้อมูลไหลผ่านแต่ละบล็อก" data-tip-pos="bottom" class="tip h-7 sm:h-8 px-2 sm:px-3 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold shadow shadow-sky-600/30 transition cursor-pointer whitespace-nowrap flex items-center gap-1">
+          <span>▶</span><span class="hidden md:inline">จำลอง</span>
         </button>
-        <button onclick="submitLevelCheck()" aria-label="ส่งตรวจด่านนี้" data-tip="ส่งตรวจด่านนี้&#10;ตรวจ flow ตามเกณฑ์ทุกข้อ ผลจะแจ้งเป็นหน้าต่างหลังตรวจเสร็จ" class="tip h-8 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow shadow-emerald-600/30 transition cursor-pointer whitespace-nowrap flex items-center gap-1.5">
-          <span>✅</span><span class="hidden lg:inline">ส่งตรวจ</span>
+        <button onclick="submitLevelCheck()" aria-label="ส่งตรวจด่านนี้" data-tip="ส่งตรวจด่านนี้&#10;ตรวจ flow ตามเกณฑ์ทุกข้อ ผลจะแจ้งเป็นหน้าต่างหลังตรวจเสร็จ" class="tip h-7 sm:h-8 px-2 sm:px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow shadow-emerald-600/30 transition cursor-pointer whitespace-nowrap flex items-center gap-1">
+          <span>✅</span><span class="hidden md:inline">ส่งตรวจ</span>
           <span id="submit-result-chip" class="hidden text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-950/40"></span>
         </button>
-        <button onclick="toggleHint()" aria-label="คำใบ้" data-tip="คำใบ้&#10;เปิดโพยของด่านนี้ (คำใบ้ 3 ขั้นอยู่ที่แผงโจทย์ด้านซ้าย)" class="tip w-8 h-8 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 text-sm transition cursor-pointer flex items-center justify-center">
+        <button onclick="toggleHint()" aria-label="คำใบ้" data-tip="คำใบ้&#10;เปิดโพยของด่านนี้ (คำใบ้ 3 ขั้นอยู่ที่แผงโจทย์ด้านซ้าย)" class="tip w-7 sm:w-8 h-7 sm:h-8 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs sm:text-sm transition cursor-pointer flex items-center justify-center">
           💡
         </button>
-        <button id="template-btn" onclick="handleTemplateBtnClick()" aria-label="วางเฉลยตัวอย่าง" data-tip="วางโครงตัวอย่าง" data-tip-edge="right" class="tip w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-sm transition cursor-pointer flex items-center justify-center">
+        <button id="template-btn" onclick="handleTemplateBtnClick()" aria-label="วางเฉลยตัวอย่าง" data-tip="วางโครงตัวอย่าง" data-tip-edge="right" class="tip w-7 sm:w-8 h-7 sm:h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-xs sm:text-sm transition cursor-pointer flex items-center justify-center">
           ✨
         </button>
-        <button onclick="clearCanvasConfirm()" aria-label="ล้างกระดาน" data-tip="ล้างกระดาน&#10;ลบบล็อกและเส้นเชื่อมทั้งหมดของด่านนี้" data-tip-edge="right" class="tip w-8 h-8 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/20 text-sm transition cursor-pointer flex items-center justify-center">
+        <button onclick="clearCanvasConfirm()" aria-label="ล้างกระดาน" data-tip="ล้างกระดาน&#10;ลบบล็อกและเส้นเชื่อมทั้งหมดของด่านนี้" data-tip-edge="right" class="tip w-7 sm:w-8 h-7 sm:h-8 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/20 text-xs sm:text-sm transition cursor-pointer flex items-center justify-center">
           🗑️
         </button>
       </div>
@@ -156,6 +164,9 @@
     <!-- WORKSPACE BODY WITH TWO SIDEBARS & CANVAS -->
     <div class="flex-1 flex overflow-hidden relative">
 
+      <!-- Mobile Drawer Backdrop -->
+      <div id="sidebar-backdrop" onclick="closeLeftPanel()" class="hidden fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-45 transition-opacity md:hidden"></div>
+
       <!-- LEFT SIDEBAR: MISSION TAB & NODE PALETTE -->
       <aside id="left-sidebar" class="w-72 sm:w-80 bg-slate-900 border-r border-slate-800 flex flex-col shrink-0 z-20 transition-all duration-200">
         <!-- Sidebar Tabs Header -->
@@ -165,6 +176,9 @@
           </button>
           <button id="tab-btn-palette" onclick="switchLeftSidebarTab('palette')" class="flex-1 py-2 text-xs flex items-center justify-center gap-1.5 transition cursor-pointer text-slate-400 hover:text-slate-200 font-medium">
             <span>📦 คลังบล็อก (16)</span>
+          </button>
+          <button type="button" onclick="closeLeftPanel()" class="sm:hidden px-3 py-2 text-slate-400 hover:text-white text-xs font-bold shrink-0">
+            ✕ ปิด
           </button>
         </div>
 
@@ -199,26 +213,30 @@
             onmouseleave="hideCustomCursor()">
 
         <!-- Floating Top Toolbar -->
-        <div class="sticky top-3 left-3 z-30 inline-flex flex-wrap items-center gap-2 ml-3 mt-3 pointer-events-auto">
-          <div class="bg-slate-900/95 backdrop-blur border border-slate-700/80 rounded-lg px-2.5 py-1 text-xs text-slate-300 flex items-center gap-2 shadow-lg">
+        <div class="sticky top-2 left-2 z-30 inline-flex flex-wrap items-center gap-1.5 ml-1.5 mt-1.5 pointer-events-auto">
+          <div class="bg-slate-900/95 backdrop-blur border border-slate-700/80 rounded-lg px-2 py-1 text-[11px] text-slate-300 flex items-center gap-1.5 shadow-lg">
             <span id="canvas-stats">บล็อก: 0 | เส้นเชื่อม: 0</span>
-            <span class="text-slate-600">|</span>
-            <span id="mouse-coords" class="font-mono-code text-[11px] text-cyan-400">X: 0, Y: 0</span>
+            <span class="text-slate-600 hidden sm:inline">|</span>
+            <span id="mouse-coords" class="font-mono-code text-[11px] text-cyan-400 hidden sm:inline">X: 0, Y: 0</span>
           </div>
 
           <div class="bg-slate-900/95 backdrop-blur border border-slate-700/80 rounded-lg p-0.5 flex items-center gap-0.5 shadow-lg">
-            <button onclick="changeZoom(-0.1)" class="px-2 py-1 text-xs text-slate-300 hover:bg-slate-800 rounded cursor-pointer">➖</button>
-            <span id="zoom-label" onclick="resetZoom()" class="px-2 text-[11px] font-mono-code text-slate-200 cursor-pointer hover:text-indigo-400">100%</span>
-            <button onclick="changeZoom(0.1)" class="px-2 py-1 text-xs text-slate-300 hover:bg-slate-800 rounded cursor-pointer">➕</button>
-            <button onclick="centerCanvasViewByButton()" aria-label="จัดกลาง" data-tip="จัดกลาง&#10;ย้ายกลุ่มบล็อกมาไว้กลางกระดานแล้วเลื่อนมุมมองตาม" data-tip-edge="left" class="tip px-2 py-1 text-xs text-slate-300 hover:bg-slate-800 rounded border-l border-slate-800 cursor-pointer">⌖</button>
+            <button onclick="changeZoom(-0.1)" class="w-6 h-6 flex items-center justify-center text-xs text-slate-300 hover:bg-slate-800 rounded cursor-pointer">➖</button>
+            <span id="zoom-label" onclick="resetZoom()" class="px-1.5 text-[11px] font-mono-code text-slate-200 cursor-pointer hover:text-indigo-400">100%</span>
+            <button onclick="changeZoom(0.1)" class="w-6 h-6 flex items-center justify-center text-xs text-slate-300 hover:bg-slate-800 rounded cursor-pointer">➕</button>
+            <button onclick="centerCanvasViewByButton()" aria-label="จัดกลาง" data-tip="จัดกลาง&#10;ย้ายกลุ่มบล็อกมาไว้กลางกระดานแล้วเลื่อนมุมมองตาม" data-tip-edge="left" class="tip w-6 h-6 flex items-center justify-center text-xs text-slate-300 hover:bg-slate-800 rounded border-l border-slate-800 cursor-pointer">⌖</button>
           </div>
 
-          <button id="cursor-toggle-btn" onclick="toggleCursorHighlight()" aria-label="เป้าชี้เมาส์" data-tip="เป้าชี้เมาส์: เปิดอยู่&#10;วงแหวนช่วยให้เห็นตำแหน่งเมาส์บนกระดานชัดขึ้น (คลิกเพื่อปิด)" data-tip-edge="left" class="tip bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 rounded-lg w-8 h-7 text-xs font-medium shadow-lg hover:bg-cyan-500/30 transition cursor-pointer flex items-center justify-center">
+          <button id="wire-mode-btn" onclick="toggleWireMode()" aria-label="โหมดต่อสายด่วน" data-tip="โหมดต่อสาย&#10;แตะบล็อกที่ 1 แล้วแตะบล็อกที่ 2 เพื่อเชื่อมสายทันที" data-tip-edge="left" class="tip bg-slate-900/95 backdrop-blur border border-slate-700/80 text-slate-300 hover:text-white rounded-lg px-2 py-1 text-xs font-medium shadow-lg hover:bg-slate-800 transition cursor-pointer flex items-center gap-1">
+            <span>🔗</span><span class="hidden sm:inline">ต่อสาย</span>
+          </button>
+
+          <button id="cursor-toggle-btn" onclick="toggleCursorHighlight()" aria-label="เป้าชี้เมาส์" data-tip="เป้าชี้เมาส์: เปิดอยู่&#10;วงแหวนช่วยให้เห็นตำแหน่งเมาส์บนกระดานชัดขึ้น (คลิกเพื่อปิด)" data-tip-edge="left" class="tip bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 rounded-lg w-8 h-7 text-xs font-medium shadow-lg hover:bg-cyan-500/30 transition cursor-pointer hidden sm:flex items-center justify-center">
             ◎
           </button>
 
-          <div id="wiring-indicator" class="hidden bg-indigo-600/95 text-white rounded-lg px-3 py-1 text-xs font-medium shadow-lg flex items-center gap-2 animate-pulse">
-            <span>🔗 กำลังลากสาย... คลิกจุด Input (● ซ้าย) ของบล็อกปลายทาง (กด ESC เพื่อยกเลิก)</span>
+          <div id="wiring-indicator" class="hidden fixed bottom-16 sm:bottom-4 left-1/2 -translate-x-1/2 z-40 bg-slate-900/95 backdrop-blur-md text-white rounded-2xl px-4 py-2 text-xs shadow-2xl border border-indigo-500/60 max-w-[94vw] flex flex-wrap items-center gap-2.5">
+            <!-- Dynamically updated by updateWiringIndicator() -->
           </div>
         </div>
 
@@ -268,13 +286,37 @@
 
     <!-- BLOCK POPOVER: ตั้งค่าบล็อก — เด้งขึ้นข้างบล็อกที่คลิก (แทนแผงด้านขวา) ลากที่แถบหัวเพื่อย้ายได้ -->
     <div id="block-popover" class="hidden fixed z-40 w-[340px] max-w-[94vw] bg-slate-900 border border-slate-700 rounded-2xl flex flex-col overflow-hidden" style="max-height: min(78vh, 680px);" role="dialog" aria-label="ตั้งค่าบล็อก">
-      <div id="block-popover-header" class="flex items-center justify-between gap-2 px-3 py-2 border-b border-slate-800 bg-slate-950/70 cursor-move select-none shrink-0">
-        <div class="text-xs font-bold text-cyan-300 flex items-center gap-1.5 min-w-0">
-          <span>⚙️</span><span id="block-popover-title" class="truncate">ตั้งค่าบล็อก</span>
+      <div id="block-popover-header" class="flex flex-col gap-1 px-3.5 py-2 border-b border-slate-800 bg-slate-950/80 cursor-move select-none shrink-0 relative">
+        <div class="sm:hidden w-8 h-1 bg-slate-600 rounded-full mx-auto my-0.5"></div>
+        <div class="flex items-center justify-between w-full">
+          <div class="text-xs font-bold text-cyan-300 flex items-center gap-1.5 min-w-0">
+            <span>⚙️</span><span id="block-popover-title" class="truncate">ตั้งค่าบล็อก</span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="popover-wire-btn" type="button" onclick="startWiringFromSelectedNode()" class="px-2 py-1 rounded-lg bg-indigo-600/40 hover:bg-indigo-600 text-indigo-200 hover:text-white text-[11px] font-semibold border border-indigo-500/40 flex items-center gap-1 cursor-pointer transition">
+              <span>🔗</span> <span>ต่อสาย</span>
+            </button>
+            <button type="button" onclick="closeBlockPopover()" aria-label="ปิดหน้าต่างตั้งค่า" data-tip="ปิด (Esc)" data-tip-edge="right" class="tip w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs flex items-center justify-center cursor-pointer shrink-0">✕</button>
+          </div>
         </div>
-        <button type="button" onclick="closeBlockPopover()" aria-label="ปิดหน้าต่างตั้งค่า" data-tip="ปิด (Esc)" data-tip-edge="right" class="tip w-6 h-6 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs flex items-center justify-center cursor-pointer shrink-0">✕</button>
       </div>
       <div id="inspector-content" class="overflow-y-auto p-3.5 flex-1"></div>
+    </div>
+
+    <!-- MOBILE BOTTOM FLOATING ACTION BAR (THUMBS ZONE) -->
+    <div id="mobile-dock" class="sm:hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 bg-slate-900/95 backdrop-blur-md border border-slate-700/80 rounded-2xl px-3 py-1.5 shadow-2xl">
+      <button onclick="openLeftPanel('palette')" class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs shadow-md shadow-indigo-600/30 cursor-pointer">
+        <span>📦</span> <span>บล็อก</span>
+      </button>
+      <button id="mobile-dock-wire-btn" onclick="toggleWireMode()" class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs border border-slate-700 cursor-pointer">
+        <span>🔗</span> <span>ต่อสาย</span>
+      </button>
+      <button onclick="openLeftPanel('mission')" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs border border-slate-700 cursor-pointer">
+        <span>📋</span> <span>โจทย์ & คำใบ้</span>
+      </button>
+      <button onclick="centerCanvasViewByButton()" aria-label="จัดกลางกระดาน" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs border border-slate-700 flex items-center justify-center cursor-pointer">
+        ⌖
+      </button>
     </div>
   </div>
 
@@ -891,6 +933,7 @@
   <script src="js/ui/modals.js"></script>
   <script src="js/ui/run.js"></script>
   <script src="js/ui/home.js"></script>
+  <script src="js/ui/roadmap.js"></script>
   <script src="js/ui/studio.js"></script>
   <script src="js/ui/tour.js"></script>
   <script src="js/ui/auth.js"></script>
