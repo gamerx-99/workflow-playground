@@ -171,7 +171,7 @@ html, body, #workspace-viewport, #canvas-world {
     border-right: none !important;
     border-bottom: none !important;
     border-top: 1px solid rgba(99, 102, 241, 0.4) !important;
-    max-height: 75vh !important;
+    max-height: 46vh !important;
     z-index: 55 !important;
     box-shadow: 0 -12px 35px rgba(0, 0, 0, 0.85) !important;
     animation: sheetSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;

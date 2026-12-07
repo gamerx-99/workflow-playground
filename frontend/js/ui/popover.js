@@ -40,6 +40,22 @@ function openBlockPopover() {
   }
   pop.classList.remove('hidden');
   positionBlockPopover();
+  revealNodeAboveSheet();
+}
+
+// บนมือถือ Bottom Sheet บังครึ่งล่างของจอ → เลื่อนกระดานให้บล็อกที่เลือกอยู่ในส่วนบนที่ยังมองเห็น
+function revealNodeAboveSheet() {
+  if (window.innerWidth >= 640 || !selectedNodeId) return;
+  const vp = document.getElementById('workspace-viewport');
+  const nodeEl = document.getElementById(`node-el-${selectedNodeId}`);
+  const pop = document.getElementById('block-popover');
+  if (!vp || !nodeEl || !pop) return;
+  const vpTop = vp.getBoundingClientRect().top;
+  const visibleBottom = window.innerHeight - pop.offsetHeight;
+  const targetY = vpTop + (visibleBottom - vpTop) / 2;
+  const r = nodeEl.getBoundingClientRect();
+  const delta = (r.top + r.height / 2) - targetY;
+  if (Math.abs(delta) > 4) vp.scrollBy({ top: delta, behavior: 'smooth' });
 }
 
 function closeBlockPopover() {

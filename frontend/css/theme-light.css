@@ -1,0 +1,80 @@
+/* ธีมสว่างนุ่มตา — ทับคลาส Tailwind โทนมืดเดิมโดยไม่ต้องแก้ทุกไฟล์
+   ใช้งานผ่าน <html class="light"> (เอาคลาสออกเพื่อกลับไปธีมมืดเดิม) */
+html.light body { background: #f8fafc; color: #1e293b; }
+
+/* พื้นหลัง */
+html.light .bg-slate-950 { background-color: #f8fafc; }
+html.light .bg-slate-900 { background-color: #ffffff; }
+html.light .bg-slate-800 { background-color: #f1f5f9; }
+html.light .bg-slate-700 { background-color: #e2e8f0; }
+html.light .bg-slate-950\/50, html.light .bg-slate-950\/60, html.light .bg-slate-950\/70, html.light .bg-slate-950\/80 { background-color: rgba(248, 250, 252, 0.9); }
+html.light .bg-slate-900\/90, html.light .bg-slate-900\/95 { background-color: rgba(255, 255, 255, 0.96); }
+html.light .from-slate-900, html.light .via-slate-900, html.light .to-slate-900 { --tw-gradient-from: #ffffff; --tw-gradient-to: #ffffff; }
+html.light .via-indigo-950\/40, html.light .via-indigo-950\/50 { --tw-gradient-stops: #ffffff, #eef2ff, #ffffff; }
+html.light .via-purple-950\/30 { --tw-gradient-stops: #ffffff, #faf5ff, #ffffff; }
+
+/* เส้นขอบ */
+html.light .border-slate-800, html.light .border-slate-800\/80 { border-color: #e2e8f0; }
+html.light .border-slate-700, html.light .border-slate-700\/80 { border-color: #cbd5e1; }
+html.light .divide-slate-800 > :not([hidden]) ~ :not([hidden]) { border-color: #e2e8f0; }
+
+/* ตัวอักษร */
+html.light .text-white { color: #0f172a; }
+html.light .text-slate-100, html.light .text-slate-200 { color: #1e293b; }
+html.light .text-slate-300 { color: #334155; }
+html.light .text-slate-400 { color: #64748b; }
+html.light .text-slate-500 { color: #94a3b8; }
+html.light .text-indigo-200, html.light .text-indigo-300 { color: #4f46e5; }
+html.light .text-indigo-400 { color: #4f46e5; }
+html.light .text-cyan-200, html.light .text-cyan-300, html.light .text-cyan-400 { color: #0e7490; }
+html.light .text-emerald-200, html.light .text-emerald-300, html.light .text-emerald-400 { color: #047857; }
+html.light .text-amber-200, html.light .text-amber-300, html.light .text-amber-400 { color: #b45309; }
+html.light .text-rose-200, html.light .text-rose-300, html.light .text-rose-400 { color: #be123c; }
+html.light .text-purple-300 { color: #7e22ce; }
+html.light .text-sky-300 { color: #0369a1; }
+html.light .placeholder-slate-500::placeholder, html.light ::placeholder { color: #94a3b8; }
+
+/* ปุ่ม/ป้ายที่พื้นหลังเป็นสีเข้ม ต้องคงตัวอักษรขาว */
+html.light :is(.bg-indigo-500,.bg-indigo-600,.bg-emerald-500,.bg-emerald-600,.bg-purple-500,.bg-purple-600,.bg-sky-500,.bg-sky-600,.bg-orange-600,.bg-rose-600,[class*="bg-gradient"]).text-white,
+html.light :is(.bg-indigo-500,.bg-indigo-600,.bg-emerald-500,.bg-emerald-600,.bg-purple-500,.bg-purple-600,.bg-sky-500,.bg-sky-600,.bg-orange-600,.bg-rose-600,[class*="bg-gradient"]) :is(.text-white,.text-slate-950,.text-slate-100,.text-slate-200,.text-slate-300) { color: #ffffff; }
+
+/* พื้นสีโปร่งแสงเดิมเป็นโทนมืด → ใช้สีอ่อนแทน */
+html.light .bg-emerald-950\/30, html.light .bg-emerald-950\/40 { background-color: #ecfdf5; }
+html.light .bg-amber-950\/30, html.light .bg-amber-950\/40 { background-color: #fffbeb; }
+html.light .bg-rose-950\/40 { background-color: #fff1f2; }
+html.light .bg-indigo-500\/10, html.light .bg-indigo-500\/20 { background-color: #eef2ff; }
+html.light .bg-purple-500\/10 { background-color: #f5f3ff; }
+html.light .bg-cyan-500\/20 { background-color: #ecfeff; }
+html.light .bg-emerald-500\/10, html.light .bg-emerald-500\/20 { background-color: #ecfdf5; }
+html.light .bg-amber-500\/10, html.light .bg-amber-500\/20 { background-color: #fffbeb; }
+html.light .bg-rose-500\/10, html.light .bg-rose-500\/20 { background-color: #fff1f2; }
+
+/* ช่องกรอก */
+html.light input, html.light textarea, html.light select { color: #0f172a; }
+
+/* กระดานและบล็อก */
+html.light .canvas-grid {
+  background-color: #f1f5f9;
+  background-image:
+    radial-gradient(rgba(100, 116, 139, 0.28) 1.5px, transparent 1.5px),
+    radial-gradient(rgba(100, 116, 139, 0.08) 1px, transparent 1px);
+}
+html.light .workflow-node:hover { box-shadow: 0 10px 24px -8px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(99, 102, 241, 0.5); }
+html.light .workflow-node.selected { box-shadow: 0 0 0 2.5px #6366f1, 0 12px 28px -6px rgba(99, 102, 241, 0.3); }
+
+/* เงา: นุ่มลงจากเดิมที่หนักและดำ */
+html.light .shadow-2xl, html.light .shadow-xl, html.light .shadow-lg { box-shadow: 0 4px 16px -4px rgba(15, 23, 42, 0.1), 0 1px 3px rgba(15, 23, 42, 0.06); }
+
+/* แถบเลื่อน */
+html.light ::-webkit-scrollbar-track { background: #f1f5f9; }
+html.light ::-webkit-scrollbar-thumb { background: #cbd5e1; }
+html.light ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* กล่องสีเข้มโปร่งแสงในหน้าต่างตั้งค่าบล็อก → โทนอ่อน */
+html.light .bg-cyan-950\/40 { background-color: #ecfeff; }
+html.light .bg-indigo-950\/35 { background-color: #eef2ff; }
+html.light .bg-slate-950\/90 { background-color: rgba(248, 250, 252, 0.95); }
+html.light #block-popover { box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.25), 0 0 0 1px rgba(99, 102, 241, 0.2); }
+@media (max-width: 639px) {
+  html.light #block-popover { box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.15) !important; }
+}
