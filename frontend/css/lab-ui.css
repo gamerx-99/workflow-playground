@@ -38,6 +38,7 @@ body[data-app-mode="practice"] .practice-only { display:flex; }
 .practice-overview { justify-content:space-between; align-items:center; gap:16px; padding:18px 24px; flex-shrink:0; }
 .practice-overview p,.practice-canvas-heading p { font-size:11px; color:#000; margin:3px 0 0; }
 .practice-overview h1 { font-size:24px; font-weight:700; line-height:1.3; color:#000; }
+.practice-heading-mobile { display:none; }
 .practice-heading-actions { display:flex; align-items:center; gap:8px; }
 .practice-canvas-heading { align-items:center; justify-content:space-between; padding:14px 18px; gap:12px; background:#fff; border-bottom:1px solid var(--lab-border); flex-shrink:0; }
 .practice-canvas-heading h2,.practice-results h2 { font-size:15px; color:#000; font-weight:700; }
@@ -97,20 +98,23 @@ body:not([data-app-mode="practice"]) #practice-controls { display:none; }
 }
 @media(max-width:767px) {
   .tech-crew-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }.tech-crew { padding:16px; }
-  .practice-overview { flex-wrap:wrap; gap:8px; padding:12px; }.practice-overview h1 { font-size:19px; }
-  .practice-heading-actions { width:100%; justify-content:space-between; }.practice-heading-actions .lab-button { min-height:36px; padding:6px 10px; }
-  body[data-app-mode="practice"] #mission-bar { align-items:flex-start; }.practice-canvas-heading { padding:10px 12px; }.practice-canvas-heading p { display:none; }
+  .practice-overview { flex-wrap:nowrap; gap:8px; padding:6px 12px; min-height:44px; }
+  .practice-overview > div:first-child { min-width:0; flex:1; }
+  .practice-overview h1 { font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .practice-heading-desktop { display:none; }.practice-heading-mobile { display:inline; }
+  .practice-heading-actions { width:auto; flex-shrink:0; gap:6px; }
+  .practice-heading-actions > .practice-badge { display:none; }
+  .practice-heading-actions .lab-button { min-height:36px; padding:6px 10px; }
+  body[data-app-mode="practice"] .practice-canvas-heading { display:none; }
   body[data-app-mode="practice"] #workspace-layout { margin:0 0 64px; }.practice-results { padding:8px 12px; }
   .practice-run-empty > .ui-icon { display:none; }.practice-run-empty p br { display:none; }.practice-run-empty .lab-button { display:none; }
   body[data-app-mode="practice"] #workspace-center { border-radius:0; }.practice-canvas-heading h2 { font-size:13px; }
   body[data-app-mode="practice"] #left-sidebar { border-radius:0; }
-  body[data-app-mode="practice"] #mission-bar > div:first-child { width:100%; min-width:0; flex:0 0 100%; flex-wrap:wrap; gap:5px; }
-  body[data-app-mode="practice"] #mission-bar > div:first-child > div { flex-basis:100%; white-space:normal; }
-  body[data-app-mode="practice"] #mission-title { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; font-size:12px; line-height:1.5; }
-  body[data-app-mode="practice"] #level-mode { display:none; }
-  body[data-app-mode="practice"] #level-badge { display:none; }
-  body[data-app-mode="practice"] #mission-bar { gap:6px; }
-  body[data-app-mode="practice"] #mission-bar > div:first-child > div > span:last-child { display:none; }
+  body[data-app-mode="practice"] #mission-bar { margin:0 12px 6px; padding:5px 8px; gap:0; border-radius:12px; }
+  body[data-app-mode="practice"] #mission-bar > div:first-child { display:none; }
+  body[data-app-mode="practice"] #mission-bar > div:last-child { width:100%; justify-content:flex-start; gap:6px; }
+  body[data-app-mode="practice"] #mission-bar button { min-height:36px; min-width:36px; }
+  body[data-app-mode="practice"] #canvas-empty-hint { width:calc(100vw - 32px)!important; max-width:320px; }
   .practice-overview > div:first-child > p { display:none; }
   .practice-results { max-height:24%; }
   #mobile-dock { max-width:calc(100vw - 16px); gap:6px; padding:6px 8px; }

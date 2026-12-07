@@ -22,7 +22,7 @@ function renderPracticeOverview(level) {
   const overview = document.getElementById('practice-overview');
   if (!overview) return;
   const ordinal = TRACKS.flatMap(t=>t.levelIds).findIndex(id=>String(id)===String(level.id));
-  overview.innerHTML = `<div><p>หน้าแรก / เส้นทางการเรียนรู้ / ${escapeHtml(level.shortName || 'ด่านสร้างเอง')}</p><h1>พื้นที่ฝึกทำ Workflow</h1></div><div class="practice-heading-actions"><span class="practice-badge">${ordinal >= 0 ? `${ordinal+1} / ${LEVELS.length} ด่าน` : 'ด่านสร้างเอง'}</span><button class="lab-button" onclick="openLevelPicker()">${uiIcon('tourist-map')} เลือกด่าน</button><button class="lab-button" onclick="switchView('roadmap')">${uiIcon('arrow-right')} กลับ Roadmap</button></div>`;
+  overview.innerHTML = `<div><p>หน้าแรก / เส้นทางการเรียนรู้ / ${escapeHtml(level.shortName || 'ด่านสร้างเอง')}</p><h1><span class="practice-heading-desktop">พื้นที่ฝึกทำ Workflow</span><span class="practice-heading-mobile">${escapeHtml(level.shortName || 'ด่านสร้างเอง')}</span></h1></div><div class="practice-heading-actions"><span class="practice-badge">${ordinal >= 0 ? `${ordinal+1} / ${LEVELS.length} ด่าน` : 'ด่านสร้างเอง'}</span><button class="lab-button" onclick="openLevelPicker()">${uiIcon('tourist-map')} เลือกด่าน</button><button class="lab-button" onclick="switchView('roadmap')">${uiIcon('arrow-right')} กลับ Roadmap</button></div>`;
   document.getElementById('practice-canvas-title').textContent = level.shortName || 'กระดาน Workflow';
   renderPracticeObjectives(level);
   renderPracticeResults(null);

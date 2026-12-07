@@ -11,7 +11,7 @@ async function practice(page, mobile) {
     await page.getByRole('button',{name:'เปิดเมนูหลัก'}).click();
     await page.locator('#mobile-nav-tab-practice').click();
   } else await page.locator('#nav-tab-practice').click();
-  await expect(page.getByRole('heading',{name:'พื้นที่ฝึกทำ Workflow'})).toBeVisible();
+  await expect(page.getByRole('heading',{level:1,name:mobile ? /ด่าน 1:/ : 'พื้นที่ฝึกทำ Workflow'})).toBeVisible();
 }
 
 test('home artwork, all 16 characters and roadmap remain usable', async ({page},testInfo) => {
@@ -34,6 +34,30 @@ test('home artwork, all 16 characters and roadmap remain usable', async ({page},
   await expect(page.locator('#view-roadmap aside')).toHaveCSS('background-color','rgba(255, 255, 255, 0.96)');
   await expect(page.locator('#view-roadmap article button[title^="เปิดด่าน:"]').first()).toHaveCSS('color','rgb(0, 0, 0)');
   await page.screenshot({path:testInfo.outputPath('roadmap.png'),fullPage:true});
+});
+
+test('mobile practice keeps the header compact and the full lesson accessible', async ({page},testInfo) => {
+  test.skip(testInfo.project.name !== 'mobile','Mobile layout regression');
+  for (const size of [{width:320,height:568},{width:393,height:740}]) {
+    await page.setViewportSize(size);
+    await practice(page,true);
+    const canvas=await page.locator('#workspace-viewport').boundingBox();
+    expect(canvas.y).toBeLessThanOrEqual(164);
+    expect(canvas.height).toBeGreaterThan(size.height * .5);
+    await expect(page.getByRole('button',{name:'จำลองการทำงาน',exact:true})).toBeVisible();
+    await expect(page.getByRole('button',{name:'ส่งตรวจด่านนี้',exact:true})).toBeVisible();
+    await page.getByRole('button',{name:'เลือกด่าน',exact:true}).click();
+    await expect(page.locator('#level-picker-modal')).toBeVisible();
+    await page.locator('#level-picker-modal button[onclick="closeLevelPicker()"]').click();
+    await page.locator('#mobile-dock').getByRole('button',{name:/โจทย์/}).click();
+    await expect(page.locator('#mission-sidebar-content')).toContainText('รับฟอร์มจองคิว');
+    await expect(page.locator('#left-sidebar')).toHaveClass(/mobile-open/);
+    await page.locator('#left-sidebar').getByRole('button',{name:'ปิด',exact:true}).click();
+    await expect.poll(()=>page.locator('#left-sidebar').evaluate(el=>el.getBoundingClientRect().right)).toBeLessThanOrEqual(1);
+    await page.screenshot({path:testInfo.outputPath(`compact-practice-${size.width}.png`),fullPage:true});
+    await page.getByRole('button',{name:'เปิดเมนูหลัก'}).click();
+    await page.locator('#mobile-nav-tab-home').click();
+  }
 });
 
 test('practice handles real editing, failed checks, solution simulation and stale feedback', async ({page},testInfo) => {
